@@ -1,22 +1,3 @@
-# =============================================================================
-# app.py — RSA DocuCrypt
-# -----------------------------------------------------------------------------
-# Aplikasi Enkripsi & Dekripsi Isi Dokumen Word Menggunakan Algoritma RSA
-# Tugas Mata Kuliah: Keamanan Data
-#
-# Catatan penting:
-# - Algoritma keamanan: RSA 2048-bit + padding OAEP (SHA-256).
-# - Yang dienkripsi: HANYA isi teks paragraf di dalam .docx.
-# - File HASIL ENKRIPSI sengaja disimpan sebagai plain-text berekstensi .docx,
-#   sehingga Microsoft Word TIDAK bisa membukanya (bukan format OOXML valid).
-#   Untuk melihat isi ciphertext-nya, user harus pakai teks editor seperti
-#   Notepad, VS Code, Sublime Text, dll.
-# - File ASLI (.docx) dan file HASIL DEKRIPSI tetap .docx valid yang bisa
-#   dibuka normal di Microsoft Word.
-# - Base64 hanya dipakai sebagai pembungkus (agar bytes biner bisa ditulis
-#   sebagai teks), bukan sebagai algoritma keamanan.
-# =============================================================================
-
 import os
 import io
 import base64
