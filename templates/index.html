@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="hero">
+  <span class="eyebrow">Tugas Keamanan Data</span>
+  <h1>Aplikasi Enkripsi &amp; Dekripsi Isi Dokumen Word Menggunakan Algoritma RSA</h1>
+  <p>Lindungi isi teks pada dokumen Word (.docx) menggunakan RSA 2048-bit + OAEP. File hasil enkripsi <strong>tidak bisa dibuka di Microsoft Word</strong> — hanya bisa dibaca melalui teks editor (Notepad, VS Code, dll).</p>
+</div>
+<div class="steps">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="icon"><i class="fa-solid fa-key"></i></div>
+    <h3>Generate Key RSA</h3>
+    <p>Buat Public Key (enkripsi) dan Private Key (dekripsi). Simpan Private Key dengan aman.</p>
+    <a href="{{ url_for('generate_key') }}" class="btn btn-outline">Mulai Generate Key</a>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="icon"><i class="fa-solid fa-paper-plane"></i><i class="fa-solid fa-arrow-right"></i><i class="fa-solid fa-lock"></i></div>
+    <h3>Enkripsi File Word</h3>
+    <p>Upload file .docx + Public Key. Hasil enkripsi berupa file yang <strong>tidak bisa dibuka Word</strong>, harus pakai teks editor.</p>
+    <a href="{{ url_for('encrypt_page') }}" class="btn btn-outline">Mulai Enkripsi</a>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="icon"><i class="fa-solid fa-lock"></i><i class="fa-solid fa-arrow-right"></i><i class="fa-solid fa-paper-plane"></i></div>
+    <h3>Dekripsi File Word</h3>
+    <p>Upload file hasil enkripsi + Private Key. Hasilnya kembali menjadi file .docx yang bisa dibuka Word.</p>
+    <a href="{{ url_for('decrypt_page') }}" class="btn btn-outline">Mulai Dekripsi</a>
+  </div>
+</div>
+<div class="card">
+  <h2>Catatan Penting</h2>
+  <div class="info-grid">
+    <div class="info-item">
+      <h4><i class="fa-solid fa-file"></i> File Asli (.docx)</h4>
+      <p>File Word normal. Bisa dibuka di Microsoft Word seperti biasa.</p>
+    </div>
+    <div class="info-item">
+      <h4><i class="fa-solid fa-lock"></i> File Terenkripsi (.docx)</h4>
+      <p>Berisi ciphertext RSA. <strong>Tidak bisa dibuka Word.</strong> Harus pakai Notepad / VS Code / teks editor lain.</p>
+    </div>
+    <div class="info-item">
+      <h4><i class="fa-solid fa-unlock"></i> File Hasil Dekripsi (.docx)</h4>
+      <p>Kembali menjadi file .docx valid. Bisa dibuka di Microsoft Word seperti semula.</p>
+    </div>
+    <div class="info-item">
+      <h4><i class="fa-solid fa-gear"></i> Algoritma</h4>
+      <p>RSA 2048-bit murni + OAEP (SHA-256). Teks panjang dipecah jadi beberapa blok otomatis.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

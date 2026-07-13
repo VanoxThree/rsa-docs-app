@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Dekripsi File Word{% endblock %}
+{% block content %}
+<div class="page-header">
+  <span class="eyebrow">Langkah 3</span>
+  <h1>Dekripsi File Word</h1>
+  <p>Upload file hasil enkripsi (.docx yang tidak bisa dibuka Word) beserta Private Key yang sesuai. Hasilnya akan menjadi file .docx yang bisa dibuka di Microsoft Word kembali.</p>
+</div>
+<div class="card">
+  <h2>Form Dekripsi</h2>
+  <form method="POST" enctype="multipart/form-data" data-loading-form>
+    <div class="form-group">
+      <label for="docx_file">1. Pilih File Hasil Enkripsi (.docx)</label>
+      <input type="file" id="docx_file" name="docx_file" accept=".docx" data-helper="docx-helper" required>
+      <div class="help-text" id="docx-helper">File <code>encrypted_namafile.docx</code> hasil proses enkripsi.</div>
+    </div>
+    <div class="form-group">
+      <label for="private_key_file">2. Upload Private Key (.pem)</label>
+      <input type="file" id="private_key_file" name="private_key_file" accept=".pem" data-helper="key-helper" required>
+      <div class="help-text" id="key-helper">Gunakan Private Key yang berpasangan dengan Public Key saat enkripsi.</div>
+    </div>
+    <button type="submit" class="btn btn-primary" data-loading-text="Mendekripsi..."><i class="fa-solid fa-lock-open"></i> Dekripsi Sekarang</button>
+  </form>
+</div>
+{% if success %}
+<div class="card">
+  <h2><i class="fa-solid fa-lock-open"></i> Dekripsi Berhasil</h2>
+  <p>Seluruh blok ciphertext berhasil didekripsi. File hasil di bawah adalah file .docx yang sudah bisa dibuka kembali di Microsoft Word.</p>
+  <a href="{{ url_for('download_output', filename=download_filename) }}" class="btn btn-gold">⬇ Download {{ download_filename }}</a>
+</div>
+{% endif %}
+<div class="card">
+  <h2>Catatan</h2>
+  <div class="info-grid">
+    <div class="info-item">
+      <h4>File Input</h4>
+      <p>File <code>encrypted_*.docx</code> — berisi ciphertext, tidak bisa dibuka Word.</p>
+    </div>
+    <div class="info-item">
+      <h4>File Output</h4>
+      <p>File <code>decrypted_*.docx</code> — kembali menjadi file Word valid, bisa dibuka normal.</p>
+    </div>
+    <div class="info-item">
+      <h4>Private Key Salah?</h4>
+      <p>Jika Private Key tidak sesuai, sistem menampilkan pesan error dan dekripsi dibatalkan.</p>
+    </div>
+    <div class="info-item">
+      <h4>File Rusak?</h4>
+      <p>Jika file enkripsi diubah/rusak, dekripsi akan gagal dan muncul pesan error.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

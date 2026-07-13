@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Generate Key RSA{% endblock %}
+{% block content %}
+<div class="page-header">
+  <span class="eyebrow">Langkah 1</span>
+  <h1>Generate Key RSA</h1>
+  <p>Buat sepasang kunci RSA 2048-bit. Public Key untuk enkripsi, Private Key untuk dekripsi.</p>
+</div>
+<div class="card">
+  <h2>Buat Pasangan Kunci Baru</h2>
+  <form method="POST" data-loading-form>
+    <button type="submit" class="btn btn-gold" data-loading-text="Membuat kunci..."><i class="fa-solid fa-key"></i> Generate Key RSA (2048-bit)</button>
+  </form>
+</div>
+{% if generated %}
+<div class="card">
+  <h2><i class="fa-solid fa-key"></i> Kunci Berhasil Dibuat</h2>
+  <p class="help-text">Simpan kedua file di tempat aman. Gunakan <strong>public_key</strong> saat Enkripsi, dan <strong>private_key</strong> saat Dekripsi.</p>
+  <hr class="divider">
+  <div class="key-label">
+    <h3><i class="fa-solid fa-lock-open"></i> Public Key <span class="badge">{{ key_size }}-bit</span></h3>
+    <div class="btn-row" style="margin:0;">
+      <button type="button" class="btn btn-outline" data-copy-target="public-key-text">Copy</button>
+      <a href="{{ url_for('download_key', filename=public_filename) }}" class="btn btn-primary">⬇ Download public_key.pem</a>
+    </div>
+  </div>
+  <div class="key-box" id="public-key-text">{{ public_key_text }}</div>
+  <hr class="divider">
+  <div class="key-label">
+    <h3><i class="fa-solid fa-lock"></i> Private Key <span class="badge">{{ key_size }}-bit</span></h3>
+    <div class="btn-row" style="margin:0;">
+      <button type="button" class="btn btn-outline" data-copy-target="private-key-text">Copy</button>
+      <a href="{{ url_for('download_key', filename=private_filename) }}" class="btn btn-primary">⬇ Download private_key.pem</a>
+    </div>
+  </div>
+  <div class="key-box" id="private-key-text">{{ private_key_text }}</div>
+  <p class="help-text" style="margin-top:14px;"><i class="fa-solid fa-triangle-exclamation"></i> Jangan pernah membagikan Private Key ke siapapun.</p>
+</div>
+{% endif %}
+{% endblock %}

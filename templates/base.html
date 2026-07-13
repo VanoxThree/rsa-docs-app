@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}RSA DocuCrypt{% endblock %} | Keamanan Data</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <img class="brand-icon" src="" alt="">
+        <span>RSA DocuCrypt<small>Enkripsi &amp; Dekripsi Isi Dokumen Word</small></span>
+      </div>
+      <div class="nav-links">
+        <a href="{{ url_for('home') }}" class="{{ 'active' if request.endpoint == 'home' else '' }}"><i class="fa-solid fa-house"></i>Home</a>
+        <a href="{{ url_for('generate_key') }}" class="{{ 'active' if request.endpoint == 'generate_key' else '' }}"><i class="fa-solid fa-key"></i>Generate Key</a>
+        <a href="{{ url_for('encrypt_page') }}" class="{{ 'active' if request.endpoint == 'encrypt_page' else '' }}"><i class="fa-solid fa-lock"></i>Enkripsi</a>
+        <a href="{{ url_for('decrypt_page') }}" class="{{ 'active' if request.endpoint == 'decrypt_page' else '' }}"><i class="fa-solid fa-lock-open"></i>Dekripsi</a>
+      </div>
+    </div>
+  </nav>
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ 'alert-error' if category == 'error' else 'alert-success' }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+  <div class="footer">Tugas Mata Kuliah Keamanan Data &middot; Algoritma RSA (2048-bit, OAEP) &middot; Dibuat dengan Flask</div>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

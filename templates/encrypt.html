@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Enkripsi File Word{% endblock %}
+{% block content %}
+<div class="page-header">
+  <span class="eyebrow">Langkah 2</span>
+  <h1>Enkripsi File Word</h1>
+  <p>Upload file Word (.docx) asli beserta Public Key. Hasil enkripsi berupa file <strong>yang tidak bisa dibuka di Microsoft Word</strong> — gunakan Notepad, VS Code, atau teks editor lain untuk melihat isinya.</p>
+</div>
+<div class="card">
+  <h2>Form Enkripsi</h2>
+  <form method="POST" enctype="multipart/form-data" data-loading-form>
+    <div class="form-group">
+      <label for="docx_file">1. Pilih File Word Asli (.docx)</label>
+      <input type="file" id="docx_file" name="docx_file" accept=".docx" data-helper="docx-helper" required>
+      <div class="help-text" id="docx-helper">File Word yang isinya ingin dienkripsi.</div>
+    </div>
+    <div class="form-group">
+      <label for="public_key_file">2. Upload Public Key (.pem)</label>
+      <input type="file" id="public_key_file" name="public_key_file" accept=".pem" data-helper="key-helper" required>
+      <div class="help-text" id="key-helper">Belum punya key? <a href="{{ url_for('generate_key') }}">Generate di sini</a>.</div>
+    </div>
+    <button type="submit" class="btn btn-primary" data-loading-text="Mengenkripsi..."><i class="fa-solid fa-lock"></i> Enkripsi Sekarang</button>
+  </form>
+</div>
+{% if success %}
+<div class="card">
+  <h2><i class="fa-solid fa-lock"></i> Enkripsi Berhasil</h2>
+  <p>Teks dokumen dipecah menjadi <strong>{{ total_chunks }} blok</strong> dan setiap blok dienkripsi dengan RSA+OAEP.</p>
+  <div class="alert alert-error" style="margin-top:12px;">
+    <i class="fa-solid fa-triangle-exclamation"></i> <strong>Perhatian:</strong> File hasil enkripsi di bawah ini <strong>tidak bisa dibuka di Microsoft Word.</strong>
+    Untuk melihat isinya (berupa ciphertext), buka menggunakan <strong>Notepad, VS Code, Sublime Text,</strong> atau teks editor lainnya.
+  </div>
+  <a href="{{ url_for('download_output', filename=download_filename) }}" class="btn btn-gold">⬇ Download {{ download_filename }}</a>
+</div>
+{% endif %}
+<div class="card">
+  <h2>Alur yang Terjadi</h2>
+  <div class="info-grid">
+    <div class="info-item">
+      <h4>File Input</h4>
+      <p>File .docx valid yang bisa dibuka Word — berisi teks asli.</p>
+    </div>
+    <div class="info-item">
+      <h4>File Output</h4>
+      <p>File berekstensi .docx tetapi berisi ciphertext plain-text — <strong>tidak bisa dibuka Word.</strong></p>
+    </div>
+    <div class="info-item">
+      <h4>Isi File Enkripsi</h4>
+      <p>Setiap baris = 1 blok ciphertext RSA yang di-encode Base64. Terlihat seperti karakter acak.</p>
+    </div>
+    <div class="info-item">
+      <h4>Cara Lihat Ciphertext</h4>
+      <p>Buka file hasil enkripsi dengan Notepad (klik kanan → Open with → Notepad).</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
